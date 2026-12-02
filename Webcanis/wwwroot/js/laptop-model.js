@@ -23,6 +23,7 @@ export async function setLaptopScreenImage(source = null) {
 export async function createLaptopRenderer(journey) {
     const sharedStage = journey.querySelector('.laptop-stage');
     const slots = [...journey.querySelectorAll('[data-model-pose]')];
+    const homePanel = slots.find(slot => slot.dataset.modelPose === 'home')?.closest('.home-panel');
     const modelRequest = new GLTFLoader().loadAsync(sharedStage.dataset.modelUrl);
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -124,6 +125,9 @@ export async function createLaptopRenderer(journey) {
     const textureLoader = new THREE.TextureLoader();
     let imageRequest = 0;
     let transferAnimation = null;
+    let pointer = { x: 0, y: 0 };
+    let pointerTarget = { x: 0, y: 0 };
+    let pointerFrame = 0;
 
     function draw() {
         if (disposed || contextLost || document.hidden) return;
@@ -145,6 +149,10 @@ export async function createLaptopRenderer(journey) {
                         : laptopPoses[host.dataset.modelPose])
                     : getMobileLaptopPose(Math.min(state.mobileTime, 1));
         }
+        const homeMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 0
+            : state.enhanced ? 1 - smoothstep(0, .35, state.time)
+                : host.dataset.modelPose === 'home' ? 1 : 0;
         const hostChanged = canvas.parentElement !== host;
         const previousHostPose = hostChanged ? canvas.parentElement?.dataset.modelPose : host.dataset.modelPose;
         const previousRect = hostChanged && canvas.parentElement ? canvas.getBoundingClientRect() : null;
@@ -155,7 +163,7 @@ export async function createLaptopRenderer(journey) {
         }
         const rect = host.getBoundingClientRect();
         if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > window.innerHeight) return;
-        const signature = `${state.enhanced}:${state.enhanced ? state.time : state.mobileTime ?? host.dataset.modelPose}:${rect.width}:${rect.height}`;
+        const signature = `${state.enhanced}:${state.enhanced ? state.time : state.mobileTime ?? host.dataset.modelPose}:${rect.width}:${rect.height}:${(pointer.x * homeMotion).toFixed(3)}:${(pointer.y * homeMotion).toFixed(3)}`;
         if (signature === lastSignature) return;
         lastSignature = signature;
         renderer.setSize(rect.width, rect.height, false);
@@ -163,7 +171,7 @@ export async function createLaptopRenderer(journey) {
         hinge.rotation.x = pose.lid;
         model.position.set(0, 0, 0);
         model.scale.setScalar(1);
-        model.rotation.set(pose.pitch, pose.yaw, pose.roll, 'YXZ');
+        model.rotation.set(pose.pitch + pointer.y * homeMotion * .04, pose.yaw + pointer.x * homeMotion * .055, pose.roll, 'YXZ');
         model.updateMatrixWorld(true);
         bounds.setFromObject(model);
         bounds.getCenter(center);
@@ -253,6 +261,10 @@ export async function createLaptopRenderer(journey) {
 
     function dispose() {
         disposed = true;
+        cancelAnimationFrame(pointerFrame);
+        homePanel?.removeEventListener('pointermove', trackPointer);
+        homePanel?.removeEventListener('pointerleave', releasePointer);
+        homePanel?.removeEventListener('pointercancel', releasePointer);
         transferAnimation?.cancel();
         imageRequest++;
         const geometries = new Set();
@@ -280,6 +292,29 @@ export async function createLaptopRenderer(journey) {
         updateScreen = null;
     }
 
+    function animatePointer() {
+        pointerFrame = 0;
+        pointer.x += (pointerTarget.x - pointer.x) * .14;
+        pointer.y += (pointerTarget.y - pointer.y) * .14;
+        draw();
+        if (Math.abs(pointerTarget.x - pointer.x) > .001 || Math.abs(pointerTarget.y - pointer.y) > .001) {
+            pointerFrame = requestAnimationFrame(animatePointer);
+        }
+    }
+
+    function trackPointer(event) {
+        if (event.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = homePanel.getBoundingClientRect();
+        pointerTarget.x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+        pointerTarget.y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
+    }
+
+    function releasePointer() {
+        pointerTarget = { x: 0, y: 0 };
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
+    }
+
     updateScreen = setScreenImage;
     // Let the controller render the model while its first screen image loads.
     setScreenImage(screenSource).catch(error => {
@@ -289,6 +324,9 @@ export async function createLaptopRenderer(journey) {
         contextLost = true;
         journey.dataset.modelState = 'unavailable';
     });
+    homePanel?.addEventListener('pointermove', trackPointer, { passive: true });
+    homePanel?.addEventListener('pointerleave', releasePointer);
+    homePanel?.addEventListener('pointercancel', releasePointer);
     document.addEventListener('visibilitychange', () => { lastSignature = ''; draw(); });
     window.addEventListener('pagehide', event => { if (!event.persisted) dispose(); });
     return { update(nextState) { state = nextState; draw(); } };

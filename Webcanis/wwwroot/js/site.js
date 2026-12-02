@@ -158,8 +158,6 @@ if (journey) {
             }
         }
         if (enabled) {
-            const canvas = journey.querySelector('.story-canvas');
-            canvas.style.setProperty('--callout-scale', canvas.clientWidth / 1728);
             scrollRange = Math.max(1, journey.offsetHeight - window.innerHeight);
             markers.forEach((marker, index) => { marker.style.top = `${scrollRange * stops[index]}px`; });
         }
@@ -188,7 +186,7 @@ if (journey) {
     });
     configure();
     requestAnimationFrame(alignHash);
-        import('./laptop-model.js?v=projects-static')
+        import('./laptop-model.js?v=home-parallax')
         .then(async module => {
             await initializeSolutions(module.setLaptopScreenImage);
             return module.createLaptopRenderer(journey);

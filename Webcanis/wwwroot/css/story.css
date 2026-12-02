@@ -37,15 +37,6 @@ html { scroll-padding-top: 76px; }
 .hero-actions .btn:hover { background: #db421b; }
 .story-panel .text-link { gap: .3cqw; font-size: 1.389cqw; letter-spacing: -.08em; }
 .down-arrow { transform: rotate(90deg); }
-.hero-callout p { position: absolute; top: 58.68cqw; left: 85.764cqw; margin: 0; font: .9259cqw/.9 'IBM Plex Mono', monospace; letter-spacing: -.08em; color: var(--heading-color); }
-.callout-marker { position: absolute; width: 70px; height: 70px; transform: scale(var(--callout-scale, 1)); transform-origin: top left; }
-.callout-line-slot { position: absolute; }
-.callout-line-slot img { position: absolute; top: 50%; left: 50%; max-width: none; }
-.callout-dot { position: absolute; }
-.hero-callout-marker { left: 89.06cqw; top: 54.86cqw; }
-.hero-callout-marker .callout-line-slot { left: 5.69px; top: 4.28px; width: 16.323px; height: 52.916px; }
-.hero-callout-marker .callout-line-slot img { transform: translate(-50%, -50%) rotate(-90deg); }
-.hero-callout-marker .callout-dot { left: 0; top: 0; }
 .solutions-heading { position: absolute; top: 7.234cqw; left: 2.025cqw; width: 45.95cqw; }
 .solutions-copy { position: absolute; top: 15.856cqw; left: 2.14cqw; width: 32.234cqw; }
 .solutions-intro { min-height: 5.15cqw; margin: 0 0 1.331cqw; color: #696564; font: 400 1.389cqw/1 Huninn, sans-serif; letter-spacing: .01em; text-align: justify; }
@@ -71,14 +62,25 @@ html { scroll-padding-top: 76px; }
 .projects-heading { position: absolute; top: 10.3cqw; left: 27.025cqw; width: 45.95cqw; }
 .projects-heading h2 { text-align: center; }
 .projects-heading p { width: 39.87cqw; margin: 2.65cqw auto 0; color: #696564; font: 400 1.389cqw/1 Huninn, sans-serif; text-align: justify; }
-.project-grid { position: absolute; left: 17.68cqw; top: 31.25cqw; width: 64.58cqw; margin: 0; --bs-gutter-x: .868cqw; --bs-gutter-y: 0; }
+.project-grid { position: absolute; left: 17.68cqw; top: 31.25cqw; width: 64.58cqw; margin: 0; align-items: start; --bs-gutter-x: .868cqw; --bs-gutter-y: 0; }
 .project-grid > div { min-width: 0; }
-.project-example { min-height: 20.43cqw; margin: 0; padding: 1.765cqw 1.794cqw 1.5cqw; background: #ededed; border-radius: 1.447cqw; box-shadow: 0 4px 4px #0004; }
-.project-example h3 { min-height: 2.64cqw; margin: 0 -.8cqw .59cqw; text-align: center; font: 500 1.389cqw/.95 Gabarito, sans-serif; letter-spacing: 0; }
-.project-brief { margin: 0; }
+.project-example { position: relative; z-index: 0; display: flex; flex-direction: column; justify-content: center; min-height: 5.84cqw; margin: 0; padding: 1.05cqw 1.2cqw; overflow: hidden; border: 1px solid rgba(255,255,255,.17); border-radius: 16px; background: linear-gradient(135deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.22) 100%), rgba(255,255,255,.05); -webkit-backdrop-filter: blur(3.1px); backdrop-filter: blur(3.1px); box-shadow: 0 9px 9px -7px rgba(0,0,0,.32); transition: background-color .24s ease, box-shadow .24s ease; }
+.project-example h3 { display: flex; flex-direction: column; justify-content: center; min-height: 1.72em; margin: 0; color: #5a5a5a; text-align: center; font: 400 1.8519cqw/.86 Gabarito, sans-serif; letter-spacing: 0; transition: color .24s ease; }
+.project-example h3 span { display: block; white-space: nowrap; }
+.project-brief { max-height: 15cqw; margin: 1.1cqw 0 0; overflow: hidden; opacity: 1; transition: max-height .35s cubic-bezier(.2,0,0,1), margin-top .35s cubic-bezier(.2,0,0,1), opacity .2s ease; }
 .project-brief dt, .project-brief dd { margin: 0; color: var(--body-color); font: .9259cqw/1.125 'IBM Plex Mono', monospace; letter-spacing: -.08em; }
 .project-brief dt { color: var(--brand-orange); font-weight: 600; }
 .project-brief dt:not(:first-child) { margin-top: 1.1cqw; }
+@media (hover: hover) {
+    .project-brief { max-height: 0; margin-top: 0; opacity: 0; }
+    .project-example:hover, .project-example:focus { z-index: 2; background-color: rgba(255,255,255,.09); box-shadow: 0 12px 11px -7px rgba(0,0,0,.36); }
+    .project-example:hover h3, .project-example:focus h3 { color: var(--brand-orange); }
+    .project-example:hover .project-brief, .project-example:focus .project-brief { max-height: 15cqw; margin-top: 1.1cqw; opacity: 1; }
+    .project-example:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-example, .project-example h3, .project-brief { transition: none; }
+}
 /* The same transparent WebGL canvas is reused across all three compositions. */
 .laptop-canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 .showcase-journey[data-model-state="unavailable"] .laptop-stage::after,
@@ -109,7 +111,6 @@ html { scroll-padding-top: 76px; }
     .hero-actions { position: static; margin-top: 28px; gap: 20px; }
     .hero-actions .btn { width: auto; min-height: 48px; padding: 12px 24px; font-size: 16px; }
     .story-panel .text-link { min-height: 44px; font-size: 16px; gap: 8px; }
-    .hero-callout { display: none; }
     .scene-art { position: relative; height: 65cqw; margin-inline: -24px; }
     .solutions-heading { margin-bottom: 24px; }
     .solutions-intro { min-height: 0; }
@@ -122,7 +123,8 @@ html { scroll-padding-top: 76px; }
     .projects-heading h2 { text-align: left; }
     .project-grid { --bs-gutter-x: 16px; --bs-gutter-y: 16px; margin-inline: -8px; }
     .project-example { min-height: 0; padding: 20px; border-radius: 16px; }
-    .project-example h3 { min-height: 0; margin: 0 0 18px; font-size: 22px; line-height: 1.1; text-align: left; }
+    .project-example h3 { display: block; min-height: 0; margin: 0 0 18px; font-size: 22px; line-height: 1.1; text-align: left; }
+    .project-example h3 span { display: inline; white-space: normal; }
     .project-brief dt, .project-brief dd { font-size: 14px; line-height: 1.45; letter-spacing: -.04em; }
     .project-brief dt:not(:first-child) { margin-top: 18px; }
     .projects-panel .scene-art { height: 18cqw; }
