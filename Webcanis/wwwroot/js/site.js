@@ -36,6 +36,42 @@ navigation?.addEventListener('click', (event) => {
     }
 });
 
+const projectToggles = [...document.querySelectorAll('.project-toggle')];
+function setProjectExpanded(toggle, open) {
+    projectToggles.forEach(item => {
+        const selected = item === toggle && open;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
+        item.setAttribute('aria-expanded', String(selected));
+        item.closest('.project-example').classList.toggle('is-open', selected);
+        panel.setAttribute('aria-hidden', String(!selected));
+        panel.inert = !selected;
+    });
+}
+
+if (window.matchMedia('(max-width: 575.98px), (hover: none)').matches) {
+    projectToggles.forEach(toggle => toggle.addEventListener('click', () => {
+        setProjectExpanded(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+    }));
+} else {
+    projectToggles.forEach(toggle => {
+        const card = toggle.closest('.project-example');
+        let pointerInside = false;
+        const sync = () => setProjectExpanded(toggle, pointerInside || toggle.matches(':focus-visible'));
+        card.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'touch') return;
+            pointerInside = true;
+            sync();
+        });
+        card.addEventListener('pointerleave', event => {
+            if (event.pointerType === 'touch') return;
+            pointerInside = false;
+            sync();
+        });
+        toggle.addEventListener('focus', sync);
+        toggle.addEventListener('blur', sync);
+    });
+}
+
 // Enhance only when all three desktop compositions fit. Native scrolling is never intercepted.
 const journey = document.querySelector('.showcase-journey');
 if (journey) {
