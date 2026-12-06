@@ -1,0 +1,27 @@
+@page "/webgl-test"
+@{
+    ViewData["Title"] = "WebGL pointer test";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/webgl-test.css" asp-append-version="true" />
+}
+
+<main class="pointer-demo" id="pointer-demo">
+    <a class="pointer-demo__back" href="/">← Webcanis</a>
+    <div class="pointer-demo__copy">
+        <p class="pointer-demo__eyebrow">Interactive experiment · WebGL</p>
+        <h1>A shape that follows<br />your <span>lead.</span></h1>
+        <p class="pointer-demo__hint">Move your pointer around the canvas.</p>
+    </div>
+    <div class="pointer-demo__stage" id="pointer-stage" aria-label="Animated dog sprite follows the pointer"
+         data-frame-one="@Url.Content("~/images/walk/dog-walk-1.png")"
+         data-frame-two="@Url.Content("~/images/walk/dog-walk-2.png")"
+         data-frame-three="@Url.Content("~/images/walk/dog-walk-3.png")"
+         data-frame-four="@Url.Content("~/images/walk/dog-walk-4.png")"></div>
+    <p class="pointer-demo__note">Six-frame walking cycle · WebGL</p>
+</main>
+
+@section Scripts {
+    <script type="module" src="~/js/webgl-pointer-demo.js" asp-append-version="true"></script>
+}

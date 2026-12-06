@@ -1,6 +1,6 @@
 .process-section { scroll-margin-top: 0; }
-.process-stage { background: linear-gradient(166deg, #f7f8f8 47%, #ad9a94 176%); }
-.process-canvas { max-width: 1440px; margin-inline: auto; padding: 100px 24px 64px; }
+.process-stage { background: transparent; }
+.process-canvas { position: relative; max-width: 1440px; margin-inline: auto; padding: 100px 24px 64px; }
 .process-heading h2 { max-width: none; }
 .process-heading h2 span { color: var(--brand-orange); }
 .process-heading p { font: 16px/1.5 'IBM Plex Mono', monospace; letter-spacing: -.08em; color: #696564; }
@@ -18,28 +18,37 @@
 .process-line { display: none; }
 .process-interactive .process-detail { animation: process-enter 300ms cubic-bezier(.2,0,0,1); }
 @keyframes process-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 1100px) and (min-height: 680px) {
+@media (min-width: 768px) and (min-height: 560px) {
     .process-interactive .process-canvas { position: relative; container-type: inline-size; width: min(100%, calc(100svh * 1.60446)); max-width: none; height: 100svh; padding: 0; overflow: clip; }
-    .process-heading { position: absolute; top: 16.55cqw; right: 7.234cqw; width: 45.95cqw; }
-    .process-heading h2 { margin: 0; text-align: right; font-size: 3.7037cqw; line-height: .86; letter-spacing: 0; }
-    .process-heading p { width: 33.39cqw; margin: 1.04cqw 0 0 auto; font-size: 1.389cqw; line-height: .79475; }
-    .process-interactive .process-illustration { position: absolute; left: 14.844cqw; top: 12.384cqw; width: 26.042cqw; margin: 0; }
+    .process-heading { position: absolute; top: 5.9cqw; left: 33.333cqw; width: 33.333cqw; text-align: center; }
+    .process-heading h2 { margin: 0; font-size: 3.7037cqw; line-height: .86; letter-spacing: 0; text-align: center; }
+    .process-heading p { width: 33.39cqw; margin: 1.62cqw 0 0; font-size: 1.389cqw; line-height: 1; text-align: center; }
+    .process-interactive .process-illustration { position: absolute; left: 50%; top: 21.06cqw; width: 22.4cqw; margin: 0; transform: translateX(-50%); }
     .process-interactive .process-tabs { position: absolute; inset: 0; margin: 0; display: block !important; }
     .process-interactive .process-slide { display: contents; }
-    .process-interactive .process-tab { position: absolute; left: 0; top: 0; padding: 0; font-size: 2.7778cqw; line-height: 1.23; transform: translate(var(--stage-x), var(--stage-y)); color: var(--stage-color); }
+    .process-interactive .process-tab { position: absolute; left: 0; top: 0; width: 20.55cqw; padding: 0; font-size: 2.7778cqw; line-height: 1.23; text-align: center; transform: translate(var(--stage-x), var(--stage-y)); color: var(--stage-color); }
     .process-interactive .process-tab:hover { color: var(--brand-orange); }
-    .process-interactive .process-detail { position: absolute; top: 46.644cqw; left: 16.667cqw; width: 20.08cqw; animation: none; }
+    .process-interactive .process-detail { position: absolute; top: var(--process-detail-y); left: var(--process-detail-x); width: 20.08cqw; animation: none; }
     .process-detail p { margin: 0; font-size: 1.85185cqw; line-height: 1.033; text-align: justify; }
-    .process-interactive .process-line { display: block; position: absolute; left: 16.667cqw; top: 58.912cqw; width: 20.43cqw; height: 6px; overflow: hidden; }
+    .process-interactive .process-line { display: block; position: absolute; left: var(--process-line-x); top: var(--process-line-y); width: 20.43cqw; height: 6px; overflow: hidden; }
     .process-line img { position: absolute; left: 0; top: 0; max-width: none; transform: scale(var(--process-scale, 1)); transform-origin: top left; }
     .process-pinned { height: 280svh; scroll-margin-top: -76px; }
     .process-pinned .process-stage { position: sticky; top: 0; height: 100svh; }
 }
+@media (min-width: 768px) and (max-width: 1099.98px) and (min-height: 560px) {
+    .process-heading h2 { font-size: clamp(38px,4.1cqw,46px); }
+    .process-heading p { margin-top: 1.8cqw; font-size: clamp(14px,1.55cqw,17px); }
+    .process-interactive .process-illustration { top: 31cqw; width: 25.2cqw; }
+    .process-interactive .process-tab { width: 22.8cqw; font-size: 3cqw; transform: translate(calc(var(--stage-x) - 1.125cqw), calc(var(--stage-y) + 9.1cqw)); }
+    .process-interactive .process-detail { top: calc(var(--process-detail-y) + 9.1cqw); left: calc(var(--process-detail-x) - 1.125cqw); width: 22.8cqw; }
+    .process-detail p { font-size: clamp(18px,2.05cqw,22px); }
+    .process-interactive .process-line { top: calc(var(--process-line-y) + 9.1cqw); left: calc(var(--process-line-x) - 1.185cqw); width: 22.8cqw; }
+}
 @media (max-width: 575.98px) {
     .process-canvas { padding: 100px 24px 28px; }
-    .process-heading { text-align: right; }
-    .process-heading h2 { margin: 0; font-size: 27px; line-height: .86; text-align: right; }
-    .process-heading p { width: min(100%, 218px); margin: 18px 0 0 auto; font: 400 19px/1 Huninn, sans-serif; letter-spacing: -.02em; text-align: right; }
+    .process-heading { text-align: center; }
+    .process-heading h2 { margin: 0; font-size: 27px; line-height: .86; text-align: center; }
+    .process-heading p { width: min(100%, 218px); margin: 18px auto 0; font: 400 19px/1 Huninn, sans-serif; letter-spacing: -.02em; text-align: center; }
     .process-illustration { width: min(62.4vw, 234px); margin: 58px auto 60px; }
     .process-tabs { display: flex; flex-wrap: nowrap; gap: 8px; width: calc(100% + 48px); margin: 0 -24px 18px; padding: 0 12vw; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 12vw; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .process-tabs::-webkit-scrollbar { display: none; }
@@ -48,9 +57,9 @@
     .process-slide.is-after .process-tab { align-self: flex-start; }
     .process-tab { padding: 6px 0 0; color: #888; font-size: 35px; line-height: 1.03; text-align: center; }
     .process-tab[aria-pressed="true"] { color: var(--brand-orange); }
-    .process-detail { width: 100%; margin-top: 24px; }
+    .process-detail { width: 100%; margin-top: 12px; }
     .process-detail p { margin: 0; font-size: 23px; line-height: 1; letter-spacing: -.07em; text-align: justify; }
-    .process-line { display: block; position: relative; width: 64vw; height: 6px; margin: 0 auto 24px; overflow: hidden; border-radius: 6px; }
+    .process-line { display: block; position: relative; width: 64vw; height: 6px; margin: 8px auto 0; overflow: hidden; border-radius: 6px; }
     .process-line img { width: 100%; height: 100%; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {

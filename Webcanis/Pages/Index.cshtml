@@ -115,6 +115,11 @@
     </section>
 
     <section class="page-section about-section" id="nosotros" aria-labelledby="about-title">
+        <div class="about-webgl-stage" id="pointer-stage" aria-hidden="true"
+             data-frame-one="@Url.Content("~/images/walk/dog-walk-1.png")"
+             data-frame-two="@Url.Content("~/images/walk/dog-walk-2.png")"
+             data-frame-three="@Url.Content("~/images/walk/dog-walk-3.png")"
+             data-frame-four="@Url.Content("~/images/walk/dog-walk-4.png")"></div>
         <div class="about-layout">
             <h2 id="about-title">A team you <span>can build with.</span></h2>
             <div class="about-copy">
@@ -140,7 +145,7 @@
                         <div class="col-sm-6"><label class="form-label" for="contact-company">Company</label><input asp-for="Company" class="form-control" id="contact-company" autocomplete="organization" /><span asp-validation-for="Company" class="field-validation-error"></span></div>
                         <div class="col-12"><label class="form-label" for="contact-email">Work email</label><input asp-for="Email" class="form-control" id="contact-email" autocomplete="email" /><span asp-validation-for="Email" class="field-validation-error"></span></div>
                         <div class="col-12"><label class="form-label" for="contact-message">What would you like to solve?</label><textarea asp-for="Message" class="form-control" id="contact-message" rows="4" aria-describedby="message-help"></textarea><p class="form-text" id="message-help">Your current process, business need, or the idea you have in mind.</p><span asp-validation-for="Message" class="field-validation-error"></span></div>
-                        <div class="col-12"><button class="btn btn-primary rounded-pill" type="submit">Tell us about your idea</button></div>
+                        <div class="col-12"><button class="btn btn-primary rounded-pill contact-submit" type="submit">Tell us about your idea</button></div>
                     </div>
                 </fieldset></form>
             </div>
@@ -189,3 +194,7 @@
         </div>
     </div>
 </footer>
+
+@section Scripts {
+    <script type="module" src="~/js/webgl-pointer-demo.js" asp-append-version="true"></script>
+}

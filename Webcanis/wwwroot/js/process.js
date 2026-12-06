@@ -1,4 +1,4 @@
-import { getProcessState, getProcessFrame, getProcessMorphTime, getProcessPlayback } from './process-motion.mjs';
+import { getProcessState, getProcessFrame, getProcessMorphTime, getProcessPlayback } from './process-motion.mjs?v=process-centered-20261205';
 
 const process = document.querySelector('.process-section');
 if (process) {
@@ -7,10 +7,11 @@ if (process) {
     const slides = [...process.querySelectorAll('.process-slide')];
     const tablist = process.querySelector('.process-tabs');
     const canvas = process.querySelector('.process-canvas');
+    const line = process.querySelector('.process-line');
     const illustration = process.querySelector('.process-illustration');
     const artwork = illustration.querySelector('.process-art-frame');
     let svgTimelines = [];
-    const desktop = matchMedia('(min-width: 1100px) and (min-height: 680px)');
+    const desktop = matchMedia('(min-width: 768px) and (min-height: 560px)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let active = 0;
     let pinned = false;
@@ -52,7 +53,19 @@ if (process) {
             detail.setAttribute('aria-hidden', String(index !== selected));
             detail.style.opacity = desktop.matches ? opacity : 1;
             detail.style.transform = desktop.matches ? `translateY(${(1 - pose.emphasis) * 12}px)` : '';
+            if (desktop.matches) {
+                detail.style.setProperty('--process-detail-x', `${pose.x / 17.28}cqw`);
+                detail.style.setProperty('--process-detail-y', `${(pose.y + 80) / 17.28}cqw`);
+            }
         });
+        const selectedPose = state.stages[selected];
+        if (desktop.matches) {
+            line.style.setProperty('--process-line-x', `${(selectedPose.x - 2) / 17.28}cqw`);
+            line.style.setProperty('--process-line-y', `${(selectedPose.y + 72) / 17.28}cqw`);
+        }
+        if (line.parentElement !== slides[selected] || line.nextElementSibling !== details[selected]) {
+            slides[selected].insertBefore(line, details[selected]);
+        }
     }
 
     function showStage(index, immediate = false) {

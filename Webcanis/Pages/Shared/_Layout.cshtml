@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/story.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/process.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
     <link rel="preload" as="image" href="~/images/solutions/example1.webp" />
     <link rel="preload" as="fetch" href="~/models/generic-laptop.glb" crossorigin />
     <script type="importmap" nonce="@cspNonce">
@@ -22,5 +23,6 @@
     @RenderBody()
     <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

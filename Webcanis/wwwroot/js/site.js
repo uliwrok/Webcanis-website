@@ -1,5 +1,5 @@
 import { smoothstep, getLaptopSceneTime, getLaptopPlayback } from './laptop-motion.mjs?v=projects-static';
-import './process.js?v=process-iframe-viewport';
+import './process.js?v=process-centered-20261205';
 import { initializeSolutions } from './solutions.js';
 
 const navigation = document.getElementById('main-navigation');
@@ -48,7 +48,7 @@ function setProjectExpanded(toggle, open) {
     });
 }
 
-if (window.matchMedia('(max-width: 575.98px), (hover: none)').matches) {
+if (window.matchMedia('(max-width: 1099.98px), (hover: none)').matches) {
     projectToggles.forEach(toggle => toggle.addEventListener('click', () => {
         setProjectExpanded(toggle, toggle.getAttribute('aria-expanded') !== 'true');
     }));

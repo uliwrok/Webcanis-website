@@ -54,7 +54,7 @@ a { color: inherit; text-underline-offset: .3em; }
 .navbar .nav-link:hover { color: var(--accent-ink); }
 .navbar .nav-contact:hover, .navbar .nav-contact:focus-visible { background: var(--brand-orange); border-color: var(--brand-orange); color: #fff; }
 .navbar-toggler { min-width: 48px; min-height: 48px; border-color: var(--line-color); }
-.navbar-collapse { padding-top: 1rem; }
+.navbar-collapse { padding-top: 1rem; padding-bottom: 1rem; }
 .navbar-nav { gap: .5rem; }
 .eyebrow { margin-bottom: 1.5rem; color: var(--accent-ink); font-family: 'IBM Plex Mono', monospace; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
 h1, h2, h3 { font-family: Gabarito, sans-serif; font-weight: 500; text-wrap: balance; }
@@ -113,6 +113,9 @@ a, button { touch-action: manipulation; transition: color 160ms ease, background
 .hero-mobile-art { margin: 2.5rem 0 1.5rem; max-width: 36rem; }
 .page-section { padding-block: var(--space-section); }
 .about-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: #fff;
     background-color: #3a4f41;
     background-image:
@@ -120,7 +123,9 @@ a, button { touch-action: manipulation; transition: color 160ms ease, background
         linear-gradient(180deg, #3a4f41 40%, #465649);
     background-size: 24px 24px, auto;
 }
-.about-layout { display: grid; gap: 1.5rem; margin-inline: max(24px, 5.38vw); }
+.about-webgl-stage { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.about-webgl-stage canvas { display: block; width: 100%; height: 100%; }
+.about-layout { position: relative; display: grid; gap: 1.5rem; margin-inline: max(24px, 5.38vw); }
 .about-section h2 { margin: 0; letter-spacing: 0; }
 .about-section h2 span { color: var(--brand-orange); }
 .about-copy p { margin: 0 0 1.25rem; color: #c3c9c4; line-height: 1.62; }
@@ -129,13 +134,16 @@ a, button { touch-action: manipulation; transition: color 160ms ease, background
 .about-copy .text-link:hover { color: var(--brand-orange); }
 .about-section a:focus-visible { outline-color: var(--brand-orange); }
 @media (min-width: 992px) {
-    .about-section { min-height: 33.04vw; padding-block: 9.086vw 6vw; }
+    .about-section { min-height: 63vh; padding-block: 9.086vw 6vw; }
     .about-layout { grid-template-columns: minmax(0, 749fr) minmax(0, 726fr); gap: 3.993vw; }
     .about-section h2 { font-size: 3.65vw; line-height: .86; white-space: nowrap; }
     .about-copy { font-size: 1.1574vw; }
     .about-copy p { margin-bottom: 1.273vw; }
     .about-copy .about-lead { font-size: 1.505vw; }
     .about-copy .text-link { font-size: inherit; }
+}
+@media (max-width: 1099.98px) {
+    .about-webgl-stage { display: none; }
 }
 .contact-note { max-width: 32rem; margin-top: 2rem; padding-left: 1rem; border-left: 2px solid var(--accent-ink); font-size: .875rem; }
 .contact-note.is-success { color: #176b36; border-color: #176b36; }
